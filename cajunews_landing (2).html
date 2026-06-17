@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="CajuNews — Jornal digital produzido pelos estudantes da Turma 202 do Colégio Estadual Caldas Júnior. Porto Alegre, RS."/>
+<title>CajuNews — Jornalismo Estudantil · Colégio Caldas Júnior</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"/>
+<style>
+/* =====================================================
+   RESET
+===================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased}
+body{
+  background:#fcfcfa;color:#13110e;
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.6;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}
+
+/* =====================================================
+   TOKENS — paleta editorial sóbria
+===================================================== */
+:root{
+  --g:    #0f6d2c;   /* verde institucional */
+  --g2:   #0a4d1e;
+  --g-soft:#f0f6f1;
+  --gold: #9a7818;   /* dourado discreto */
+  --ink:  #13110e;   /* quase preto, levemente quente */
+  --ink2: #2b2823;
+  --ink3: #56524a;
+  --mid:  #8a857b;
+  --rule: #e7e3da;
+  --rule2:#d8d3c8;
+  --paper:#fcfcfa;
+  --paper2:#f5f2ea;
+  --white:#fff;
+  --serif:'Fraunces',Georgia,serif;
+  --read: 'Newsreader',Georgia,serif;
+  --sans: 'Inter',system-ui,sans-serif;
+  --ease: cubic-bezier(.33,0,.2,1);
+}
+
+/* =====================================================
+   UTILITIES
+===================================================== */
+.wrap{max-width:1240px;margin:0 auto;padding:0 2.5rem}
+.eyebrow{
+  font-family:var(--sans);font-size:.66rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--g);
+}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* categoria padrão */
+.cat{
+  font-family:var(--sans);font-size:.62rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.cat::before{content:'';width:14px;height:2px;background:currentColor}
+.cat-edu{color:var(--g)}
+.cat-pol{color:var(--gold)}
+.cat-esp{color:#1c5b8a}
+.cat-tra{color:#a3331f}
+.cat-cul{color:#6b4a8a}
+
+/* =====================================================
+   TOPO INSTITUCIONAL (faixa fina)
+===================================================== */
+.topbar{
+  background:var(--ink);color:rgba(255,255,255,.55);
+  font-family:var(--sans);font-size:.66rem;font-weight:400;
+  letter-spacing:.04em;
+}
+.topbar-in{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.4rem 0;
+}
+.topbar a{color:rgba(255,255,255,.7);transition:color .2s}
+.topbar a:hover{color:#fff}
+.topbar-right{display:flex;gap:1.2rem;align-items:center}
+
+/* =====================================================
+   HEADER / MASTHEAD
+===================================================== */
+#header{
+  position:sticky;top:0;z-index:500;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+  transition:box-shadow .3s,padding .3s;
+}
+#header.solid{box-shadow:0 1px 20px rgba(0,0,0,.06)}
+.masthead{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 0;gap:2rem;transition:padding .3s;
+}
+#header.solid .masthead{padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.brand img{width:40px;height:40px;object-fit:contain;border-radius:5px;transition:width .3s,height .3s}
+#header.solid .brand img{width:32px;height:32px}
+.brand-name{
+  font-family:var(--serif);font-weight:900;
+  font-size:1.55rem;letter-spacing:-.02em;line-height:1;
+  transition:font-size .3s;
+}
+#header.solid .brand-name{font-size:1.3rem}
+.brand-name span{color:var(--g)}
+/* nav */
+.nav{display:flex;gap:0;list-style:none;align-items:center}
+.nav a{
+  font-family:var(--sans);font-size:.74rem;font-weight:500;
+  letter-spacing:.02em;color:var(--ink2);
+  padding:.5rem .9rem;display:block;position:relative;transition:color .2s;
+}
+.nav a::after{
+  content:'';position:absolute;bottom:-.2rem;left:.9rem;right:.9rem;
+  height:2px;background:var(--g);transform:scaleX(0);
+  transform-origin:left;transition:transform .25s var(--ease);
+}
+.nav a:hover{color:var(--g)}
+.nav a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.02em;
+  background:var(--ink);color:#fff;border:none;
+  padding:.55rem 1.3rem;border-radius:2px;margin-left:.8rem;
+  transition:background .2s;
+}
+.nav-cta:hover{background:var(--g)}
+.burger{display:none;background:none;border:none;font-size:1.4rem;color:var(--ink);padding:.3rem;line-height:1}
+.nav-mobile{
+  display:none;flex-direction:column;
+  border-top:1px solid var(--rule);padding:.5rem 0 1rem;
+}
+.nav-mobile.open{display:flex}
+.nav-mobile a{
+  font-family:var(--sans);font-size:.82rem;font-weight:500;
+  color:var(--ink2);padding:.7rem 0;border-bottom:1px solid var(--rule);
+}
+
+/* =====================================================
+   HERO — capa de jornal digital
+===================================================== */
+.hero{
+  border-bottom:1px solid var(--rule);
+  padding:3.5rem 0 4rem;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.55fr 1fr;
+  gap:3.5rem;align-items:stretch;
+}
+/* manchete principal */
+.lead{cursor:pointer;display:flex;flex-direction:column}
+.lead-media{
+  width:100%;aspect-ratio:16/9;overflow:hidden;
+  background:var(--ink);margin-bottom:1.5rem;
+}
+.lead-media svg{width:100%;height:100%;display:block;transition:transform .6s var(--ease)}
+.lead:hover .lead-media svg{transform:scale(1.03)}
+.lead-cat{margin-bottom:1rem}
+.lead-title{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(2.2rem,4vw,3.4rem);
+  line-height:1.04;letter-spacing:-.025em;
+  margin-bottom:1rem;transition:color .25s;
+}
+.lead:hover .lead-title{color:var(--g)}
+.lead-deck{
+  font-family:var(--read);font-size:1.18rem;
+  line-height:1.55;color:var(--ink3);margin-bottom:1.3rem;max-width:46ch;
+}
+.byline{
+  display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;
+  font-family:var(--sans);font-size:.72rem;color:var(--mid);
+}
+.byline strong{color:var(--ink2);font-weight:600}
+.byline-dot{color:var(--rule2)}
+
+/* coluna lateral: lista de manchetes */
+.sidebar{
+  display:flex;flex-direction:column;
+  border-left:1px solid var(--rule);padding-left:3.5rem;
+}
+.sidebar-hd{
+  font-family:var(--sans);font-size:.66rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  padding-bottom:.8rem;margin-bottom:1.5rem;
+  border-bottom:2px solid var(--ink);
+}
+.side-item{
+  display:flex;gap:1rem;padding:1.3rem 0;
+  border-bottom:1px solid var(--rule);cursor:pointer;
+}
+.side-item:first-of-type{padding-top:0}
+.side-item:last-child{border-bottom:none}
+.side-num{
+  font-family:var(--serif);font-size:1.5rem;font-weight:900;
+  color:var(--rule2);line-height:1;flex-shrink:0;width:1.6rem;
+  transition:color .25s;
+}
+.side-item:hover .side-num{color:var(--g)}
+.side-body{flex:1}
+.side-cat{margin-bottom:.35rem;font-size:.58rem}
+.side-title{
+  font-family:var(--serif);font-size:1.02rem;font-weight:600;
+  line-height:1.25;margin-bottom:.4rem;transition:color .25s;
+}
+.side-item:hover .side-title{color:var(--g)}
+.side-meta{font-family:var(--sans);font-size:.66rem;color:var(--mid)}
+
+/* =====================================================
+   SECTION genérica
+===================================================== */
+.section{padding:5.5rem 0;border-bottom:1px solid var(--rule)}
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:3rem;gap:2rem;
+}
+.sec-head-l{max-width:30ch}
+.sec-kicker{margin-bottom:.6rem}
+.sec-title{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.08;letter-spacing:-.02em;
+}
+.sec-title em{font-style:italic;color:var(--g)}
+.sec-desc{font-family:var(--read);font-size:1rem;color:var(--ink3);max-width:34ch;line-height:1.6}
+
+/* =====================================================
+   EDITORIAS
+===================================================== */
+.ed-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem}
+.ed{
+  padding:2rem 1.5rem 2.2rem;
+  border:1px solid var(--rule);background:var(--white);
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  position:relative;
+}
+.ed:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.06);border-color:var(--rule2)}
+.ed-icon{width:34px;height:34px;margin-bottom:1.3rem;color:var(--g)}
+.ed-name{font-family:var(--serif);font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+.ed-desc{font-family:var(--sans);font-size:.8rem;color:var(--ink3);line-height:1.6}
+.ed-tag{
+  position:absolute;top:1.3rem;right:1.5rem;
+  font-family:var(--serif);font-size:.85rem;font-weight:900;color:var(--rule2);
+}
+
+/* =====================================================
+   SOBRE
+===================================================== */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4.5rem;align-items:center}
+.about-h{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.1;
+  letter-spacing:-.02em;margin-bottom:1.5rem;
+}
+.about-p{
+  font-family:var(--read);font-size:1.08rem;
+  color:var(--ink2);line-height:1.75;margin-bottom:1.1rem;
+}
+.about-p:first-of-type::first-letter{
+  font-family:var(--serif);font-size:3.8rem;font-weight:900;
+  float:left;line-height:.74;margin:.06em .12em 0 0;color:var(--g);
+}
+.about-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.about-tag{
+  font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.02em;
+  padding:.35rem .85rem;border:1px solid var(--rule2);color:var(--ink3);
+  border-radius:2px;transition:all .25s;
+}
+.about-tag:hover{border-color:var(--g);color:var(--g)}
+/* card lateral */
+.about-card{
+  background:var(--ink);color:#fff;padding:3rem 2.5rem;
+  position:relative;overflow:hidden;
+}
+.about-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  border:30px solid rgba(15,109,44,.18);
+}
+.about-card-tit{
+  font-family:var(--serif);font-size:3.2rem;font-weight:900;
+  letter-spacing:-.03em;line-height:.95;margin-bottom:1.2rem;position:relative;
+}
+.about-card-tit span{color:var(--g)}
+.about-card-quote{
+  font-family:var(--read);font-style:italic;font-size:1.05rem;
+  color:rgba(255,255,255,.7);line-height:1.5;
+  border-left:2px solid var(--g);padding-left:1rem;margin-bottom:2rem;position:relative;
+}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);position:relative}
+.about-stat{background:var(--ink);padding:1.2rem .5rem;text-align:center}
+.as-n{font-family:var(--serif);font-size:2.2rem;font-weight:900;color:#fff;line-height:1}
+.as-l{font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.3rem}
+
+/* =====================================================
+   TIMELINE / PROCESSO
+===================================================== */
+.proc-bg{background:var(--paper2)}
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:1rem}
+.proc-line{
+  position:absolute;top:1.4rem;left:8%;right:8%;height:1px;
+  background:var(--rule2);z-index:0;
+}
+.proc-step{
+  position:relative;z-index:1;padding:0 1.2rem;
+}
+.proc-num{
+  width:2.8rem;height:2.8rem;border-radius:50%;
+  background:var(--paper2);border:1.5px solid var(--g);color:var(--g);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1rem;font-weight:900;
+  margin-bottom:1.3rem;transition:all .3s;
+}
+.proc-step:hover .proc-num{background:var(--g);color:#fff}
+.proc-label{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:.4rem}
+.proc-name{font-family:var(--serif);font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+.proc-desc{font-family:var(--sans);font-size:.8rem;color:var(--ink3);line-height:1.6}
+
+/* =====================================================
+   EQUIPE
+===================================================== */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.member{
+  padding:2.2rem 1.8rem;border:1px solid var(--rule);background:var(--white);
+  transition:transform .3s,box-shadow .3s;
+}
+.member:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.member-top{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.avatar{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.avatar svg{width:30px;height:30px}
+.member-role{font-family:var(--sans);font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:.2rem}
+.member-name{font-family:var(--serif);font-size:1.15rem;font-weight:700;line-height:1.1}
+.member-desc{font-family:var(--read);font-size:.92rem;color:var(--ink3);line-height:1.6}
+
+/* =====================================================
+   GALERIA / BASTIDORES
+===================================================== */
+.gallery{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:200px;gap:10px;
+}
+.shot{overflow:hidden;position:relative;cursor:pointer;background:var(--ink)}
+.shot:nth-child(1){grid-column:span 2;grid-row:span 2}
+.shot svg{width:100%;height:100%;display:block;transition:transform .6s var(--ease)}
+.shot:hover svg{transform:scale(1.06)}
+.shot-cap{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:2.5rem 1.2rem 1rem;
+  background:linear-gradient(transparent,rgba(0,0,0,.78));
+  font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.04em;
+  color:rgba(255,255,255,.85);
+  transform:translateY(8px);opacity:0;transition:all .3s var(--ease);
+}
+.shot:hover .shot-cap{transform:none;opacity:1}
+
+/* =====================================================
+   CTA
+===================================================== */
+.cta{
+  background:var(--ink);color:#fff;
+  padding:7rem 0;text-align:center;position:relative;overflow:hidden;
+}
+.cta::before{
+  content:'';position:absolute;top:50%;left:50%;
+  width:520px;height:520px;border-radius:50%;
+  border:1px solid rgba(15,109,44,.25);
+  transform:translate(-50%,-50%);
+}
+.cta::after{
+  content:'';position:absolute;top:50%;left:50%;
+  width:680px;height:680px;border-radius:50%;
+  border:1px solid rgba(154,120,24,.12);
+  transform:translate(-50%,-50%);
+}
+.cta-in{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.cta-kicker{margin-bottom:1.2rem;color:var(--g)}
+.cta-h{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(2rem,4.5vw,3.6rem);line-height:1.08;
+  letter-spacing:-.02em;margin-bottom:1.5rem;
+}
+.cta-h em{font-style:italic;color:var(--g)}
+.cta-sub{font-family:var(--read);font-size:1.15rem;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:2.5rem;max-width:50ch;margin-left:auto;margin-right:auto}
+.cta-form{display:flex;max-width:440px;margin:0 auto;border:1px solid rgba(255,255,255,.2)}
+.cta-input{
+  flex:1;background:transparent;border:none;outline:none;
+  padding:.9rem 1.2rem;font-family:var(--sans);font-size:.95rem;color:#fff;
+}
+.cta-input::placeholder{color:rgba(255,255,255,.4)}
+.cta-btn{
+  font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.06em;
+  background:var(--g);color:#fff;border:none;padding:.9rem 1.6rem;
+  white-space:nowrap;transition:background .2s;
+}
+.cta-btn:hover{background:var(--g2)}
+.cta-note{font-family:var(--sans);font-size:.66rem;color:rgba(255,255,255,.35);margin-top:1.2rem;letter-spacing:.02em}
+
+/* =====================================================
+   RODAPÉ
+===================================================== */
+footer{background:var(--paper2);color:var(--ink3);padding:4rem 0 2rem;border-top:1px solid var(--rule)}
+.foot-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.foot-brand{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.foot-brand img{width:36px;height:36px;object-fit:contain;border-radius:5px}
+.foot-brand-name{font-family:var(--serif);font-size:1.35rem;font-weight:900}
+.foot-brand-name span{color:var(--g)}
+.foot-desc{font-family:var(--read);font-size:.95rem;line-height:1.7;max-width:34ch;color:var(--ink3)}
+.foot-social{display:flex;gap:.5rem;margin-top:1.3rem}
+.foot-soc{
+  width:34px;height:34px;border:1px solid var(--rule2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:.66rem;font-weight:600;color:var(--ink3);
+  background:none;transition:all .25s;
+}
+.foot-soc:hover{background:var(--g);border-color:var(--g);color:#fff}
+.foot-col h4{
+  font-family:var(--sans);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink);margin-bottom:1rem;
+  padding-bottom:.5rem;border-bottom:1px solid var(--rule2);
+}
+.foot-col ul{list-style:none}
+.foot-col li{padding:.3rem 0}
+.foot-col a{font-family:var(--sans);font-size:.85rem;color:var(--ink3);transition:color .2s}
+.foot-col a:hover{color:var(--g)}
+.foot-bottom{
+  border-top:1px solid var(--rule2);padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-family:var(--sans);font-size:.7rem;color:var(--mid);
+}
+
+/* =====================================================
+   BOTÃO TOPO
+===================================================== */
+#toTop{
+  position:fixed;bottom:2rem;right:2rem;z-index:400;
+  width:44px;height:44px;background:var(--ink);color:#fff;border:none;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:all .3s var(--ease);
+}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{background:var(--g)}
+
+/* =====================================================
+   MODAL
+===================================================== */
+#modal{
+  display:none;position:fixed;inset:0;z-index:600;
+  background:rgba(19,17,14,.85);
+  align-items:center;justify-content:center;padding:1.5rem;
+}
+.modal-box{
+  background:var(--paper);max-width:680px;width:100%;
+  max-height:88vh;overflow-y:auto;padding:3rem;position:relative;
+}
+.modal-x{position:absolute;top:1.2rem;right:1.4rem;background:none;border:none;font-size:1.4rem;color:var(--mid);line-height:1}
+.modal-x:hover{color:var(--ink)}
+.modal-cat{margin-bottom:.9rem}
+.modal-tit{font-family:var(--serif);font-size:2rem;font-weight:900;line-height:1.12;letter-spacing:-.02em;margin-bottom:1.3rem}
+.modal-body{font-family:var(--read);font-size:1.08rem;line-height:1.8;color:var(--ink2)}
+.modal-body p+p{margin-top:1rem}
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+@media(max-width:1024px){
+  .wrap{padding:0 2rem}
+  .hero-grid{grid-template-columns:1.4fr 1fr;gap:2.5rem}
+  .sidebar{padding-left:2.5rem}
+  .ed-grid{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:820px){
+  .topbar{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:3rem}
+  .sidebar{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:2rem}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .about-card{order:-1}
+  .proc{grid-template-columns:1fr 1fr;row-gap:2.5rem}
+  .proc-line{display:none}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  .shot:nth-child(1){grid-column:span 2;grid-row:span 1}
+}
+@media(max-width:600px){
+  .wrap{padding:0 1.2rem}
+  .nav{display:none}
+  .nav-cta{display:none}
+  .burger{display:block}
+  .masthead{padding:.9rem 0}
+  .section{padding:3.5rem 0}
+  .hero{padding:2.5rem 0 3rem}
+  .lead-title{font-size:clamp(1.7rem,7vw,2.3rem)}
+  .lead-deck{font-size:1.05rem}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:1rem}
+  .ed-grid{grid-template-columns:1fr 1fr}
+  .proc{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr;grid-auto-rows:200px}
+  .shot:nth-child(1){grid-column:auto;grid-row:auto}
+  .cta{padding:4.5rem 0}
+  .cta-form{flex-direction:column}
+  .foot-grid{grid-template-columns:1fr;gap:1.8rem}
+  .foot-bottom{flex-direction:column;align-items:flex-start;gap:.5rem}
+  #toTop{bottom:1.2rem;right:1.2rem}
+  .modal-box{padding:2rem 1.5rem}
+}
+@media(max-width:400px){
+  .ed-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== TOPBAR ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-in">
+      <span id="dataHoje"></span>
+      <div class="topbar-right">
+        <span>Edição Nº 1</span>
+        <a href="#sobre">Sobre o projeto</a>
+        <a href="#contato">Acompanhar</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="wrap">
+    <div class="masthead">
+      <a href="#topo" class="brand">
+        <img src="data:image/jpeg;base64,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CLVD6UHRgkd6Yx6kHas9neiHa+r3rllrNodMc6lOrm2NNNl3gbRpP8mWRl4drS0sfKisLNs670MWBE26F5+9j0MrGD4+tPMq2bl2s7YjhoZv8Vp1pWsKc22+2ZSh9IKkvHd4oXcJgzwvjlk6NjO+x1lWxdKnfGhFbd+QdaF2MNJZeN1dK5KlsblnRTNoKMh+8o289DHi0nML2XTbz0seLScwvZTZ0yeKycwvZdNnTLPi0vML2U6jpk8Vl5hJ1HTJ4pLzCTZ0yeKSfVkmzpk8Ul5heym09J4pL9WXsps6WfFJfqzTZ0PoLPnLQMZumzpdKiu9IWvJqDtHjJFnutUzu/d8pcscAZYtGaQuTrddqU2tY8az7Ks2OljYAbrfaT8qv0ppbium/gur0ypHyg+XSSJeFSGIukbJmH548KjYVFR/UH8LJbyiPDZ8GHG7E1pMymFsFqkgqm3jxMu1BHKhBswH8ibIJTd0XKnjZuVlHkW7cmAhFsW5FOjynwNoZJmDcPpk8D7QEHjPCMguJixC++xDixLxam0TG0atC5kEjuUJPET7OGPY2xVrcfblONyJLk1LPqnEXSROD/hfvXL8Z47L48iqznQe2X6U/GeeyeRNZzoPbL9KfjJ7I1yqznQe2X6U/GOy+vIqr5YPbL9KfinYY8iqvnQe2X6VH4x2TyKq+fD7ZfpU/inZPIqr50Ptl+lPxTss+RVXzof7hfpT8Y7B5FVfOh/uF+lPxjsHkVV86H2y/So/GT2X1HcmpfhSRD0jiT/hU/jHZdSz7mRA+acnlfm8Ae3lXWvG09xj0ktNTBELAAsItvMOhWK0iHSI0910emUBBjBB84IMEOKD8++GaimjqpzOIxjlkDczyPkMcrbxbX0PtQePgzPAiZBK7wVDAJY8iCp7YqWcyw6UHDmPFB6QSahCgsbwXU3jM1PFhmbEs3YL6XQXzZ9mBC2DMg6GVB9ICAgwhoTaBQkQ0ygIClAgIlhAUAgygwpBAUDKkEBAQEGMEHnLEJM4kLEL74mLGxN1Og5zXcoGJyGipwJ98oKYIS9bMyDVr7nWdU/xYCf0KmWLuJBwpvBJYZviUE3/AO6T4oPgfA9YDb9NMXpWhM3cTINmHwU3eB8Ws/H+pXVJt6nNBJbJsSjoRyUlNFTjt3CJgI/SLfJB0kBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBB/9k=" alt="CajuNews"/>
+        <span class="brand-name">Caju<span>News</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#destaques">Manchetes</a>
+        <a href="#editorias">Editorias</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#processo">Processo</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#bastidores">Bastidores</a>
+        <button class="nav-cta" onclick="goTo('#contato')">Acompanhar</button>
+      </nav>
+      <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+    </div>
+    <nav class="nav-mobile" id="navMobile">
+      <a href="#destaques" onclick="closeMenu()">Manchetes</a>
+      <a href="#editorias" onclick="closeMenu()">Editorias</a>
+      <a href="#sobre" onclick="closeMenu()">Sobre</a>
+      <a href="#processo" onclick="closeMenu()">Processo</a>
+      <a href="#equipe" onclick="closeMenu()">Equipe</a>
+      <a href="#bastidores" onclick="closeMenu()">Bastidores</a>
+      <a href="#contato" onclick="closeMenu()">Acompanhar</a>
+    </nav>
+  </div>
+</header>
+
+<span id="topo"></span>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="destaques">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <!-- MANCHETE PRINCIPAL -->
+      <article class="lead reveal" onclick="openModal(1)">
+        <div class="lead-media">
+          <svg viewBox="0 0 880 495" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="880" height="495" fill="#160808"/>
+            <rect x="40"  y="70" width="86" height="135" rx="4" fill="#bf2217"/>
+            <rect x="138" y="70" width="86" height="135" rx="4" fill="#bf2217"/>
+            <rect x="236" y="70" width="86" height="135" rx="4" fill="#bf2217"/>
+            <rect x="334" y="70" width="86" height="135" rx="4" fill="#bf2217"/>
+            <rect x="432" y="70" width="86" height="135" rx="4" fill="#bf2217"/>
+            <rect x="530" y="70" width="86" height="135" rx="4" fill="#bf2217"/>
+            <rect x="628" y="70" width="86" height="135" rx="4" fill="#0f6d2c"/>
+            <text x="440" y="285" font-family="Inter,sans-serif" font-size="34" fill="rgba(255,255,255,.9)" text-anchor="middle" font-weight="300" letter-spacing="6">FIM DA</text>
+            <text x="440" y="345" font-family="Fraunces,serif" font-size="66" fill="#fff" text-anchor="middle" font-weight="900">ESCALA 6×1</text>
+            <text x="440" y="390" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.4)" text-anchor="middle" letter-spacing="4">DEBATE NACIONAL · CONGRESSO · 2026</text>
+            <ellipse cx="90"  cy="470" rx="30" ry="17" fill="#333"/>
+            <ellipse cx="175" cy="470" rx="30" ry="17" fill="#3d3d3d"/>
+            <ellipse cx="260" cy="470" rx="30" ry="17" fill="#333"/>
+            <ellipse cx="345" cy="470" rx="30" ry="17" fill="#444"/>
+            <ellipse cx="430" cy="470" rx="30" ry="17" fill="#383838"/>
+            <ellipse cx="515" cy="470" rx="30" ry="17" fill="#333"/>
+            <ellipse cx="600" cy="470" rx="30" ry="17" fill="#444"/>
+            <ellipse cx="685" cy="470" rx="30" ry="17" fill="#383838"/>
+            <ellipse cx="770" cy="470" rx="30" ry="17" fill="#333"/>
+          </svg>
+        </div>
+        <div class="lead-cat"><span class="cat cat-tra">Trabalho &amp; Direitos</span></div>
+        <h1 class="lead-title">Fim da escala 6×1: o que está em jogo para os trabalhadores brasileiros</h1>
+        <p class="lead-deck">A proposta que altera o regime de seis dias de trabalho por um de descanso movimenta o Congresso e reacende o debate sobre saúde, produtividade e qualidade de vida.</p>
+        <div class="byline">
+          <strong>Redação CajuNews</strong>
+          <span class="byline-dot">/</span>
+          <span>27 de setembro de 2026</span>
+          <span class="byline-dot">/</span>
+          <span>4 min de leitura</span>
+        </div>
+      </article>
+
+      <!-- LISTA LATERAL -->
+      <aside class="sidebar reveal d2">
+        <div class="sidebar-hd">Também nesta edição</div>
+
+        <div class="side-item" onclick="openModal(2)">
+          <div class="side-num">01</div>
+          <div class="side-body">
+            <div class="side-cat"><span class="cat cat-edu">Educação</span></div>
+            <h3 class="side-title">Privatização das escolas públicas do RS divide famílias e professores</h3>
+            <div class="side-meta">Redação · 3 min</div>
+          </div>
+        </div>
+
+        <div class="side-item" onclick="openModal(3)">
+          <div class="side-num">02</div>
+          <div class="side-body">
+            <div class="side-cat"><span class="cat cat-pol">Infraestrutura</span></div>
+            <h3 class="side-title">Reforma das quadras externas do Caldas Júnior: o que esperar</h3>
+            <div class="side-meta">Redação · 2 min</div>
+          </div>
+        </div>
+
+        <div class="side-item" onclick="openModal(4)">
+          <div class="side-num">03</div>
+          <div class="side-body">
+            <div class="side-cat"><span class="cat cat-esp">Esporte</span></div>
+            <h3 class="side-title">Copa 2026: a Turma 202 analisa as chances do Brasil no Hexa</h3>
+            <div class="side-meta">Redação · 5 min</div>
+          </div>
+        </div>
+
+        <div class="side-item" onclick="openModal(5)">
+          <div class="side-num">04</div>
+          <div class="side-body">
+            <div class="side-cat"><span class="cat cat-cul">Comportamento</span></div>
+            <h3 class="side-title">Fisiculturismo entre jovens: disciplina, estética e os limites da saúde</h3>
+            <div class="side-meta">Redação · 4 min</div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDITORIAS ===== -->
+<section class="section" id="editorias">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-head-l reveal">
+        <div class="sec-kicker eyebrow">Seções</div>
+        <h2 class="sec-title">Editorias do <em>CajuNews</em></h2>
+      </div>
+      <p class="sec-desc reveal d1">Cinco frentes de cobertura que organizam o trabalho jornalístico da Turma 202.</p>
+    </div>
+
+    <div class="ed-grid">
+      <!-- Educação -->
+      <div class="ed reveal">
+        <svg class="ed-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 5L37 14 20 23 3 14z" stroke-linejoin="round"/>
+          <path d="M9 18v9c0 2.5 5 5.5 11 5.5s11-3 11-5.5v-9"/>
+          <path d="M37 14v9" stroke-linecap="round"/>
+        </svg>
+        <div class="ed-name">Educação</div>
+        <div class="ed-desc">Políticas públicas, gestão escolar e os rumos da rede estadual gaúcha.</div>
+        <div class="ed-tag">01</div>
+      </div>
+      <!-- Cultura -->
+      <div class="ed reveal d1">
+        <svg class="ed-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="14" cy="29" r="5"/>
+          <circle cx="30" cy="26" r="5"/>
+          <path d="M19 29V11l16-3v18" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="ed-name">Cultura</div>
+        <div class="ed-desc">Arte, música, literatura e as expressões que moldam a identidade jovem.</div>
+        <div class="ed-tag">02</div>
+      </div>
+      <!-- Esporte -->
+      <div class="ed reveal d2">
+        <svg class="ed-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="20" cy="20" r="15"/>
+          <path d="M20 5l5 8-5 7-5-7z" stroke-linejoin="round"/>
+          <path d="M5 20l9 1 3 8M35 20l-9 1-3 8" stroke-linejoin="round"/>
+        </svg>
+        <div class="ed-name">Esporte</div>
+        <div class="ed-desc">Copa do Mundo, atividade física e a vida esportiva dentro e fora da escola.</div>
+        <div class="ed-tag">03</div>
+      </div>
+      <!-- História -->
+      <div class="ed reveal d3">
+        <svg class="ed-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="7" y="7" width="26" height="26" rx="2"/>
+          <path d="M13 15h14M13 20h14M13 25h9" stroke-linecap="round"/>
+        </svg>
+        <div class="ed-name">História</div>
+        <div class="ed-desc">Memória coletiva e o contexto que conecta passado e presente.</div>
+        <div class="ed-tag">04</div>
+      </div>
+      <!-- Opinião -->
+      <div class="ed reveal d4">
+        <svg class="ed-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M7 9h26v19H16l-6 6V28H7z" stroke-linejoin="round"/>
+          <path d="M14 16h12M14 21h8" stroke-linecap="round"/>
+        </svg>
+        <div class="ed-name">Opinião</div>
+        <div class="ed-desc">Editoriais e cartas com a perspectiva dos estudantes sobre o que importa.</div>
+        <div class="ed-tag">05</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="section" id="sobre">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="sec-kicker eyebrow" style="margin-bottom:.8rem">O projeto</div>
+        <h2 class="about-h">Jornalismo produzido por estudantes do Ensino Médio</h2>
+        <p class="about-p">O CajuNews é o jornal digital da Turma 202 do Colégio Estadual Caldas Júnior. Mais do que um exercício escolar, é um espaço de produção de conhecimento — onde os estudantes apuram, escrevem e publicam reportagens sobre os temas que atravessam o seu cotidiano.</p>
+        <p class="about-p" style="font-family:var(--sans);font-size:.95rem;color:var(--ink3)">Desenvolvido em parceria com o PIBID da PUCRS — cursos de Letras e História —, o projeto valoriza leitura crítica, escrita autoral, pesquisa de fontes, cidadania e protagonismo juvenil. Cada edição é resultado de um processo editorial completo conduzido pelos próprios alunos.</p>
+        <div class="about-tags">
+          <span class="about-tag">Leitura crítica</span>
+          <span class="about-tag">Escrita autoral</span>
+          <span class="about-tag">Pesquisa</span>
+          <span class="about-tag">Cidadania</span>
+          <span class="about-tag">Protagonismo juvenil</span>
+        </div>
+      </div>
+      <div class="about-card reveal d2">
+        <div class="about-card-tit">CAJU<span>NEWS</span></div>
+        <div class="about-card-quote">"Uma escola que produz conhecimento merece ter voz."</div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="as-n" data-count="5">0</div>
+            <div class="as-l">Editorias</div>
+          </div>
+          <div class="about-stat">
+            <div class="as-n" data-count="202">0</div>
+            <div class="as-l">Turma</div>
+          </div>
+          <div class="about-stat">
+            <div class="as-n">1ª</div>
+            <div class="as-l">Edição</div>
+          </div>
+          <div class="about-stat">
+            <div class="as-n" data-count="2026">0</div>
+            <div class="as-l">Ano</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESSO ===== -->
+<section class="section proc-bg" id="processo">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:3.5rem">
+      <div class="sec-head-l reveal">
+        <div class="sec-kicker eyebrow">Metodologia</div>
+        <h2 class="sec-title">Como nasceu o <em>CajuNews</em></h2>
+      </div>
+      <p class="sec-desc reveal d1">Da escolha das pautas à publicação, cada edição percorre cinco etapas conduzidas pela turma.</p>
+    </div>
+    <div class="proc">
+      <div class="proc-line"></div>
+      <div class="proc-step reveal">
+        <div class="proc-num">1</div>
+        <div class="proc-label">Etapa 01</div>
+        <div class="proc-name">Planejamento</div>
+        <div class="proc-desc">Definição das pautas, divisão de funções e construção do calendário editorial.</div>
+      </div>
+      <div class="proc-step reveal d1">
+        <div class="proc-num">2</div>
+        <div class="proc-label">Etapa 02</div>
+        <div class="proc-name">Pesquisa</div>
+        <div class="proc-desc">Levantamento de fontes, entrevistas e checagem de dados para cada reportagem.</div>
+      </div>
+      <div class="proc-step reveal d2">
+        <div class="proc-num">3</div>
+        <div class="proc-label">Etapa 03</div>
+        <div class="proc-name">Produção</div>
+        <div class="proc-desc">Redação dos textos e elaboração dos elementos visuais que acompanham as matérias.</div>
+      </div>
+      <div class="proc-step reveal d3">
+        <div class="proc-num">4</div>
+        <div class="proc-label">Etapa 04</div>
+        <div class="proc-name">Revisão</div>
+        <div class="proc-desc">Revisão textual e verificação de fatos com apoio das pibidianas de Letras.</div>
+      </div>
+      <div class="proc-step reveal d4">
+        <div class="proc-num">5</div>
+        <div class="proc-label">Etapa 05</div>
+        <div class="proc-name">Publicação</div>
+        <div class="proc-desc">Diagramação final, publicação no portal e distribuição à comunidade escolar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EQUIPE ===== -->
+<section class="section" id="equipe">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-head-l reveal">
+        <div class="sec-kicker eyebrow">Redação</div>
+        <h2 class="sec-title">Quem faz o <em>CajuNews</em></h2>
+      </div>
+      <p class="sec-desc reveal d1">Uma redação estudantil com funções definidas e orientação acadêmica da PUCRS.</p>
+    </div>
+    <div class="team-grid">
+      <div class="member reveal">
+        <div class="member-top">
+          <div class="avatar" style="background:var(--g-soft)"><svg viewBox="0 0 30 30" fill="none" stroke="#0f6d2c" stroke-width="2"><circle cx="15" cy="11" r="6"/><path d="M4 28c0-6 5-10 11-10s11 4 11 10" stroke-linecap="round"/></svg></div>
+          <div>
+            <div class="member-role">Editor-chefe</div>
+            <div class="member-name">Turma 202</div>
+          </div>
+        </div>
+        <p class="member-desc">Responsável pela linha editorial e pela curadoria das pautas de cada edição.</p>
+      </div>
+      <div class="member reveal d1">
+        <div class="member-top">
+          <div class="avatar" style="background:#fdf4e3"><svg viewBox="0 0 30 30" fill="none" stroke="#9a7818" stroke-width="2"><circle cx="15" cy="11" r="6"/><path d="M4 28c0-6 5-10 11-10s11 4 11 10" stroke-linecap="round"/></svg></div>
+          <div>
+            <div class="member-role">Repórteres</div>
+            <div class="member-name">Alunos 202</div>
+          </div>
+        </div>
+        <p class="member-desc">Apuram os fatos, entrevistam fontes e produzem os textos das reportagens.</p>
+      </div>
+      <div class="member reveal d2">
+        <div class="member-top">
+          <div class="avatar" style="background:#fbeae7"><svg viewBox="0 0 30 30" fill="none" stroke="#a3331f" stroke-width="2"><circle cx="15" cy="11" r="6"/><path d="M4 28c0-6 5-10 11-10s11 4 11 10" stroke-linecap="round"/></svg></div>
+          <div>
+            <div class="member-role">Fotógrafos</div>
+            <div class="member-name">Alunos 202</div>
+          </div>
+        </div>
+        <p class="member-desc">Registram os bastidores e produzem o material visual que acompanha as matérias.</p>
+      </div>
+      <div class="member reveal d1">
+        <div class="member-top">
+          <div class="avatar" style="background:#eaf0f6"><svg viewBox="0 0 30 30" fill="none" stroke="#1c5b8a" stroke-width="2"><circle cx="15" cy="11" r="6"/><path d="M4 28c0-6 5-10 11-10s11 4 11 10" stroke-linecap="round"/></svg></div>
+          <div>
+            <div class="member-role">Diagramadores</div>
+            <div class="member-name">Alunos 202</div>
+          </div>
+        </div>
+        <p class="member-desc">Cuidam do layout e garantem a identidade visual do portal e das páginas.</p>
+      </div>
+      <div class="member reveal d2">
+        <div class="member-top">
+          <div class="avatar" style="background:#f0ecf6"><svg viewBox="0 0 30 30" fill="none" stroke="#6b4a8a" stroke-width="2"><circle cx="15" cy="11" r="6"/><path d="M4 28c0-6 5-10 11-10s11 4 11 10" stroke-linecap="round"/></svg></div>
+          <div>
+            <div class="member-role">Revisão · PUCRS</div>
+            <div class="member-name">Pibidianas</div>
+          </div>
+        </div>
+        <p class="member-desc">Revisão textual e orientação linguística pelos cursos de Letras e História.</p>
+      </div>
+      <div class="member reveal d3">
+        <div class="member-top">
+          <div class="avatar" style="background:var(--ink)"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2"><circle cx="15" cy="11" r="6"/><path d="M4 28c0-6 5-10 11-10s11 4 11 10" stroke-linecap="round"/></svg></div>
+          <div>
+            <div class="member-role">Orientador</div>
+            <div class="member-name">Prof. Camilo Silva</div>
+          </div>
+        </div>
+        <p class="member-desc">Docente coordenador do projeto CajuNews no Colégio Caldas Júnior.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BASTIDORES ===== -->
+<section class="section" id="bastidores" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-head-l reveal">
+        <div class="sec-kicker eyebrow">Por dentro</div>
+        <h2 class="sec-title">Bastidores do projeto</h2>
+      </div>
+      <p class="sec-desc reveal d1">A construção de cada edição, da reunião de pauta à revisão final.</p>
+    </div>
+    <div class="gallery reveal">
+      <div class="shot">
+        <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="400" fill="#0a1a0d"/>
+          <circle cx="250" cy="190" r="120" fill="none" stroke="#0f6d2c" stroke-width="14" opacity=".4"/>
+          <circle cx="250" cy="190" r="92" fill="none" stroke="#9a7818" stroke-width="9" opacity=".3"/>
+          <circle cx="250" cy="190" r="66" fill="none" stroke="#bf2217" stroke-width="6" opacity=".28"/>
+          <text x="250" y="205" font-family="Fraunces,serif" font-size="46" fill="rgba(255,255,255,.18)" text-anchor="middle" font-weight="900">CJ</text>
+        </svg>
+        <div class="shot-cap">Identidade visual do CajuNews</div>
+      </div>
+      <div class="shot">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="200" fill="#1a1408"/>
+          <rect x="24" y="24" width="252" height="152" fill="none" stroke="#9a7818" stroke-width="1.5"/>
+          <line x1="24" y1="78" x2="276" y2="78" stroke="rgba(255,255,255,.08)"/>
+          <rect x="42" y="98" width="70" height="7" rx="3" fill="rgba(255,255,255,.12)"/>
+          <rect x="42" y="114" width="110" height="7" rx="3" fill="rgba(255,255,255,.07)"/>
+          <rect x="42" y="130" width="90" height="7" rx="3" fill="rgba(255,255,255,.07)"/>
+        </svg>
+        <div class="shot-cap">Reunião de pauta</div>
+      </div>
+      <div class="shot">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="200" fill="#0d150f"/>
+          <rect x="30" y="42" width="110" height="116" fill="rgba(15,109,44,.22)" rx="2"/>
+          <rect x="158" y="50" width="112" height="11" rx="5" fill="rgba(255,255,255,.12)"/>
+          <rect x="158" y="70" width="90" height="7" rx="3" fill="rgba(255,255,255,.07)"/>
+          <rect x="158" y="84" width="100" height="7" rx="3" fill="rgba(255,255,255,.07)"/>
+          <rect x="158" y="98" width="74" height="7" rx="3" fill="rgba(255,255,255,.07)"/>
+        </svg>
+        <div class="shot-cap">Apuração e entrevistas</div>
+      </div>
+      <div class="shot">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="200" fill="#100a08"/>
+          <rect x="24" y="24" width="150" height="152" fill="rgba(191,34,23,.16)" rx="2"/>
+          <rect x="186" y="24" width="90" height="72" fill="rgba(191,34,23,.1)" rx="2"/>
+          <rect x="186" y="104" width="90" height="72" fill="rgba(191,34,23,.08)" rx="2"/>
+        </svg>
+        <div class="shot-cap">Diagramação das páginas</div>
+      </div>
+      <div class="shot">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="300" height="200" fill="#0a120e"/>
+          <text x="150" y="92" font-family="Fraunces,serif" font-size="30" fill="rgba(255,255,255,.12)" text-anchor="middle" font-weight="900">REVISÃO</text>
+          <rect x="60" y="120" width="180" height="2" fill="rgba(15,109,44,.35)"/>
+          <rect x="80" y="134" width="140" height="6" rx="3" fill="rgba(255,255,255,.07)"/>
+          <rect x="80" y="146" width="110" height="6" rx="3" fill="rgba(255,255,255,.05)"/>
+        </svg>
+        <div class="shot-cap">Revisão com a PUCRS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta" id="contato">
+  <div class="wrap">
+    <div class="cta-in">
+      <div class="cta-kicker eyebrow reveal">Acompanhe o CajuNews</div>
+      <h2 class="cta-h reveal d1">Uma escola que produz conhecimento <em>merece ter voz.</em></h2>
+      <p class="cta-sub reveal d2">Receba as próximas edições do jornal da Turma 202 e acompanhe a cobertura produzida pelos estudantes do Colégio Caldas Júnior.</p>
+      <div class="cta-form reveal d3">
+        <input class="cta-input" type="email" id="ctaEmail" placeholder="seu@email.com"/>
+        <button class="cta-btn" onclick="assinar()">Ler edição completa</button>
+      </div>
+      <div class="cta-note reveal d4">Acesso gratuito · Conteúdo produzido por estudantes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RODAPÉ ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="data:image/jpeg;base64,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CLVD6UHRgkd6Yx6kHas9neiHa+r3rllrNodMc6lOrm2NNNl3gbRpP8mWRl4drS0sfKisLNs670MWBE26F5+9j0MrGD4+tPMq2bl2s7YjhoZv8Vp1pWsKc22+2ZSh9IKkvHd4oXcJgzwvjlk6NjO+x1lWxdKnfGhFbd+QdaF2MNJZeN1dK5KlsblnRTNoKMh+8o289DHi0nML2XTbz0seLScwvZTZ0yeKycwvZdNnTLPi0vML2U6jpk8Vl5hJ1HTJ4pLzCTZ0yeKSfVkmzpk8Ul5heym09J4pL9WXsps6WfFJfqzTZ0PoLPnLQMZumzpdKiu9IWvJqDtHjJFnutUzu/d8pcscAZYtGaQuTrddqU2tY8az7Ks2OljYAbrfaT8qv0ppbium/gur0ypHyg+XSSJeFSGIukbJmH548KjYVFR/UH8LJbyiPDZ8GHG7E1pMymFsFqkgqm3jxMu1BHKhBswH8ibIJTd0XKnjZuVlHkW7cmAhFsW5FOjynwNoZJmDcPpk8D7QEHjPCMguJixC++xDixLxam0TG0atC5kEjuUJPET7OGPY2xVrcfblONyJLk1LPqnEXSROD/hfvXL8Z47L48iqznQe2X6U/GeeyeRNZzoPbL9KfjJ7I1yqznQe2X6U/GOy+vIqr5YPbL9KfinYY8iqvnQe2X6VH4x2TyKq+fD7ZfpU/inZPIqr50Ptl+lPxTss+RVXzof7hfpT8Y7B5FVfOh/uF+lPxjsHkVV86H2y/So/GT2X1HcmpfhSRD0jiT/hU/jHZdSz7mRA+acnlfm8Ae3lXWvG09xj0ktNTBELAAsItvMOhWK0iHSI0910emUBBjBB84IMEOKD8++GaimjqpzOIxjlkDczyPkMcrbxbX0PtQePgzPAiZBK7wVDAJY8iCp7YqWcyw6UHDmPFB6QSahCgsbwXU3jM1PFhmbEs3YL6XQXzZ9mBC2DMg6GVB9ICAgwhoTaBQkQ0ygIClAgIlhAUAgygwpBAUDKkEBAQEGMEHnLEJM4kLEL74mLGxN1Og5zXcoGJyGipwJ98oKYIS9bMyDVr7nWdU/xYCf0KmWLuJBwpvBJYZviUE3/AO6T4oPgfA9YDb9NMXpWhM3cTINmHwU3eB8Ws/H+pXVJt6nNBJbJsSjoRyUlNFTjt3CJgI/SLfJB0kBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBB/9k=" alt="CajuNews"/>
+          <span class="foot-brand-name">Caju<span>News</span></span>
+        </div>
+        <p class="foot-desc">Jornal digital produzido pelos estudantes da Turma 202 do Colégio Estadual Caldas Júnior, em parceria com o PIBID da PUCRS — cursos de Letras e História.</p>
+        <div class="foot-social">
+          <button class="foot-soc" title="Instagram">IG</button>
+          <button class="foot-soc" title="Facebook">FB</button>
+          <button class="foot-soc" title="YouTube">YT</button>
+          <button class="foot-soc" title="E-mail">@</button>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Editorias</h4>
+        <ul>
+          <li><a href="#editorias">Educação</a></li>
+          <li><a href="#editorias">Cultura</a></li>
+          <li><a href="#editorias">Esporte</a></li>
+          <li><a href="#editorias">História</a></li>
+          <li><a href="#editorias">Opinião</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>O projeto</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#bastidores">Bastidores</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Instituição</h4>
+        <ul>
+          <li><a href="#">Colégio Caldas Júnior</a></li>
+          <li><a href="#">Turma 202</a></li>
+          <li><a href="#">PIBID · PUCRS</a></li>
+          <li><a href="#">Letras e História</a></li>
+          <li><a href="#">Porto Alegre · RS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CajuNews · Colégio Estadual Caldas Júnior · Porto Alegre — 2026</span>
+      <span>Jornalismo estudantil · Turma 202</span>
+    </div>
+  </div>
+</footer>
+
+<!-- BOTÃO TOPO -->
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑</button>
+
+<!-- MODAL -->
+<div id="modal" onclick="if(event.target===this)closeModal()">
+  <article class="modal-box">
+    <button class="modal-x" onclick="closeModal()" aria-label="Fechar">✕</button>
+    <div class="modal-cat" id="mCat"></div>
+    <h2 class="modal-tit" id="mTit"></h2>
+    <div class="modal-body" id="mBody"></div>
+  </article>
+</div>
+
+<!-- =====================================================
+   JAVASCRIPT
+===================================================== -->
+<script>
+/* ---------- Conteúdo das reportagens ---------- */
+const NEWS = [
+  null,
+  { cat:'<span class="cat cat-tra">Trabalho &amp; Direitos</span>',
+    tit:'Fim da escala 6×1: o que está em jogo para os trabalhadores',
+    body:'<p>A escala de trabalho 6×1 — seis dias trabalhados para apenas um de descanso — está no centro de um debate nacional. Trabalhadores de diversas categorias defendem condições mais humanas e o fim de um modelo que afeta saúde e convívio familiar.</p><p>A proposta de emenda à Constituição já tramita no Congresso. Especialistas em saúde do trabalho apontam o risco elevado de esgotamento e de doenças cardiovasculares em quem cumpre esse regime por longos períodos.</p><p>A reportagem da Turma 202 ouviu trabalhadores e analisou os argumentos de quem defende e de quem critica a mudança.</p>' },
+  { cat:'<span class="cat cat-edu">Educação</span>',
+    tit:'Privatização das escolas públicas do RS divide famílias e professores',
+    body:'<p>O Rio Grande do Sul discute o futuro da gestão das escolas estaduais. Propostas de administração privada dividem opiniões entre famílias, docentes e gestores públicos.</p><p>Defensores apontam ganhos de eficiência; críticos alertam para o risco de aprofundar desigualdades e enfraquecer o caráter público do ensino.</p>' },
+  { cat:'<span class="cat cat-pol">Infraestrutura</span>',
+    tit:'Reforma das quadras externas do Caldas Júnior: o que esperar',
+    body:'<p>As quadras esportivas externas do Colégio Caldas Júnior aguardam reforma há meses. Estudantes e professores relatam problemas no piso, nas traves e na iluminação.</p><p>Segundo a direção, o orçamento foi aprovado e as obras devem começar no próximo semestre letivo.</p>' },
+  { cat:'<span class="cat cat-esp">Esporte</span>',
+    tit:'Copa 2026: a Turma 202 analisa as chances do Brasil no Hexa',
+    body:'<p>Com a aproximação da Copa do Mundo, a seleção brasileira volta ao centro das atenções carregando a expectativa do hexacampeonato.</p><p>Em debate na turma, prevaleceu a avaliação de que o elenco tem qualidade técnica, mas precisa de consistência tática para superar as fases decisivas.</p>' },
+  { cat:'<span class="cat cat-cul">Comportamento</span>',
+    tit:'Fisiculturismo entre jovens: disciplina, estética e os limites da saúde',
+    body:'<p>O fisiculturismo cresce entre os jovens e levanta discussões sobre saúde, uso de substâncias e os padrões estéticos difundidos pelas redes.</p><p>Para especialistas ouvidos pela reportagem, o equilíbrio entre treino, alimentação e saúde mental é o ponto central. O uso de substâncias sem acompanhamento médico pode causar danos sérios.</p>' }
+];
+
+/* ---------- Modal ---------- */
+function openModal(i){
+  const n = NEWS[i]; if(!n) return;
+  document.getElementById('mCat').innerHTML  = n.cat;
+  document.getElementById('mTit').textContent = n.tit;
+  document.getElementById('mBody').innerHTML  = n.body;
+  const m = document.getElementById('modal');
+  m.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  document.getElementById('modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+/* ---------- Data atual no topbar ---------- */
+const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const hoje = new Date();
+document.getElementById('dataHoje').textContent =
+  'Porto Alegre, ' + hoje.getDate() + ' de ' + meses[hoje.getMonth()] + ' de ' + hoje.getFullYear();
+
+/* ---------- Header sólido + botão topo ---------- */
+const header = document.getElementById('header');
+const toTop  = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('solid', window.scrollY > 20);
+  toTop.classList.toggle('show', window.scrollY > 500);
+}, { passive:true });
+
+/* ---------- Menu mobile ---------- */
+const burger = document.getElementById('burger');
+const navMobile = document.getElementById('navMobile');
+let open = false;
+burger.addEventListener('click', () => {
+  open = !open;
+  navMobile.classList.toggle('open', open);
+  burger.textContent = open ? '✕' : '☰';
+});
+function closeMenu(){
+  open = false;
+  navMobile.classList.remove('open');
+  burger.textContent = '☰';
+}
+
+/* ---------- Reveal ao rolar ---------- */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+  });
+}, { threshold:0.08 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ---------- Contadores animados ---------- */
+function animateCount(el){
+  const target = parseInt(el.dataset.count);
+  if(!target){ return; }
+  const dur = 1500, stepMs = 16, inc = target / (dur/stepMs);
+  let cur = 0;
+  const timer = setInterval(() => {
+    cur += inc;
+    if(cur >= target){ el.textContent = target; clearInterval(timer); }
+    else el.textContent = Math.floor(cur);
+  }, stepMs);
+}
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-count]').forEach(animateCount);
+      countObs.unobserve(e.target);
+    }
+  });
+}, { threshold:0.4 });
+document.querySelectorAll('.about-stats').forEach(el => countObs.observe(el));
+
+/* ---------- Captação ---------- */
+function assinar(){
+  const email = document.getElementById('ctaEmail').value.trim();
+  if(!email || !email.includes('@')){
+    alert('Informe um e-mail válido para continuar.');
+    return;
+  }
+  alert('Obrigado! Você acompanhará as próximas edições do CajuNews em: ' + email);
+  document.getElementById('ctaEmail').value = '';
+}
+document.getElementById('ctaEmail')
+  .addEventListener('keydown', e => { if(e.key === 'Enter') assinar(); });
+
+/* ---------- Scroll suave para âncoras ---------- */
+function goTo(sel){
+  const el = document.querySelector(sel);
+  if(el) el.scrollIntoView({ behavior:'smooth' });
+}
+</script>
+</body>
+</html>
